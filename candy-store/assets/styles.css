@@ -3,16 +3,17 @@
    Swap the tokens below for your brand colors and fonts.
    ========================================================================== */
 :root {
-  --brand: #e8336d;          /* primary (buttons, links, badges) */
-  --brand-dark: #b81f52;
+  --brand: #d1131b;          /* Amai red, darkened slightly from logo #ED1B24 for text contrast */
+  --brand-bright: #ed1b24;   /* exact logo red, for decoration */
+  --brand-dark: #a50e14;
   --accent: #ffd23f;         /* highlights, sale tags */
   --mint: #7ad3c0;
-  --ink: #1f1a24;
-  --muted: #5f5868;
-  --line: #ece6ef;
+  --ink: #161616;
+  --muted: #5c5656;
+  --line: #eee6e6;
   --bg: #ffffff;
-  --bg-soft: #fff5f8;
-  --placeholder: #f1ecf3;
+  --bg-soft: #fff3f3;
+  --placeholder: #f3eeee;
   --radius: 16px;
   --radius-sm: 10px;
   --shadow: 0 6px 24px rgba(31, 26, 36, 0.08);
@@ -76,6 +77,11 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.15; margin: 0 
 .header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--line); }
 .header__bar { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; height: 72px; }
 .logo { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; color: var(--brand); }
+.logo__img { height: 56px; width: auto; }
+@media (max-width: 599px) { .logo__img { height: 44px; } }
+.footer__logo { display: inline-block; background: #fff; border-radius: var(--radius-sm); padding: 8px 12px; }
+.footer__logo img { height: 64px; width: auto; }
+.footer__contact { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; }
 .logo__slot {
   display: inline-grid; place-items: center; min-width: 140px; height: 44px;
   border: 2px dashed var(--line); border-radius: var(--radius-sm); font-size: .8rem; color: var(--muted);
@@ -104,7 +110,12 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.15; margin: 0 
 }
 @media (max-width: 599px) {
   .header__bar { gap: 8px; }
-  .logo__slot { min-width: 104px; height: 40px; }
+  .logo__img { height: 56px; width: auto; }
+@media (max-width: 599px) { .logo__img { height: 44px; } }
+.footer__logo { display: inline-block; background: #fff; border-radius: var(--radius-sm); padding: 8px 12px; }
+.footer__logo img { height: 64px; width: auto; }
+.footer__contact { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; }
+.logo__slot { min-width: 104px; height: 40px; }
   .header__icons .hide-sm { display: none; }
 }
 .menu-toggle { display: grid; }
@@ -293,7 +304,12 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.15; margin: 0 
 @media (min-width: 900px) { .footer__brand { grid-column: auto; } }
 .footer h4 { color: #fff; font-size: 1rem; }
 .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.footer .logo__slot { border-color: #4a4252; color: #a59cad; }
+.footer .logo__img { height: 56px; width: auto; }
+@media (max-width: 599px) { .logo__img { height: 44px; } }
+.footer__logo { display: inline-block; background: #fff; border-radius: var(--radius-sm); padding: 8px 12px; }
+.footer__logo img { height: 64px; width: auto; }
+.footer__contact { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; }
+.logo__slot { border-color: #4a4252; color: #a59cad; }
 .social { display: flex; gap: 8px; margin-top: 16px; }
 .social a { width: 40px; height: 40px; border-radius: 50%; background: #2f2836; display: grid; place-items: center; font-size: .75rem; font-weight: 800; }
 .footer__bottom { border-top: 1px solid #3a3242; margin-top: 40px; padding-top: 20px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; color: #a59cad; font-size: .82rem; }

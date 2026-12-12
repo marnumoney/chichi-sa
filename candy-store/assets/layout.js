@@ -46,8 +46,8 @@
   const header = `
   <div class="announce" role="region" aria-label="Announcements">
     <div class="announce__track">
-      <span>Free delivery in Gqeberha on orders over R${FREE_SHIP_AT}</span>
-      <span>A full range of sweets — local, imported &amp; retro</span>
+      <span>Free delivery in Sedgefield on orders over R${FREE_SHIP_AT}</span>
+      <span>Order on WhatsApp: 073 343 7014</span>
       <span>Get 10% off your first order — join the list</span>
     </div>
   </div>
@@ -55,7 +55,7 @@
     <div class="container header__bar">
       <div style="display:flex;align-items:center;gap:8px">
         <button class="icon-btn menu-toggle" data-open="menu" aria-label="Open menu">${icon.menu}</button>
-        <a href="index.html" class="logo" aria-label="Home"><span class="logo__slot">AMAI</span></a>
+        <a href="index.html" class="logo" aria-label="Amai home"><img src="assets/logo.png" alt="Amai — tantalizing taste buds" class="logo__img"></a>
       </div>
       <form class="header__search" role="search" action="collection.html">
         <label class="search"><span class="visually-hidden">Search</span>${icon.search}
@@ -78,7 +78,7 @@
   <div class="drawer drawer--left" id="drawer-menu" aria-hidden="true">
     <div class="drawer__overlay" data-close></div>
     <div class="drawer__panel" role="dialog" aria-label="Menu">
-      <div class="drawer__head"><span class="logo__slot">AMAI</span><button class="icon-btn" data-close aria-label="Close">${icon.close}</button></div>
+      <div class="drawer__head"><img src="assets/logo.png" alt="Amai" class="logo__img"><button class="icon-btn" data-close aria-label="Close">${icon.close}</button></div>
       <div class="drawer__body">
         <form action="collection.html" style="margin-bottom:12px"><label class="search">${icon.search}<input type="search" name="q" placeholder="Search candy…"></label></form>
         <nav class="mobile-nav">
@@ -112,17 +112,23 @@
     <div class="container">
       <div class="footer__grid">
         <div class="footer__brand">
-          <span class="logo__slot">AMAI</span>
-          <p style="max-width:34ch">Amai — a small Gqeberha business with a full range of sweets. Main Road, Port Elizabeth (Gqeberha), South Africa.</p>
-          <div class="social"><a href="https://www.facebook.com/AmaiPortElizabeth/" aria-label="Facebook" target="_blank" rel="noopener">FB</a><a href="https://take.app/amai" aria-label="WhatsApp shop" target="_blank" rel="noopener">WA</a><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="TikTok">TT</a></div>
+          <span class="footer__logo"><img src="assets/logo.jpg" alt="Amai — tantalizing taste buds"></span>
+          <p style="max-width:34ch">A small business based in Sedgefield. We have a full range of sweets.</p>
+          <ul class="footer__contact">
+            <li>📍 Volstruis Street, Sedgefield, 6573, South Africa</li>
+            <li>📞 <a href="tel:+27733437014">+27 73 343 7014</a></li>
+            <li>✉️ <a href="mailto:mallowandmore@gmail.com">mallowandmore@gmail.com</a></li>
+            <li>🕒 Always open</li>
+          </ul>
+          <div class="social"><a href="https://www.facebook.com/AmaiPortElizabeth/" aria-label="Facebook" target="_blank" rel="noopener">FB</a><a href="https://www.instagram.com/amaiportelizabeth/" aria-label="Instagram" target="_blank" rel="noopener">IG</a><a href="https://wa.me/27733437014" aria-label="WhatsApp" target="_blank" rel="noopener">WA</a></div>
         </div>
         <div><h4>Shop</h4><ul><li><a href="collection.html">Shop All</a></li><li><a href="collection.html?c=best">Best Sellers</a></li><li><a href="collection.html?c=new">New Arrivals</a></li><li><a href="index.html#build-box">Build Your Box</a></li><li><a href="collection.html?c=gifts">Gifts</a></li><li><a href="#">Gift Cards</a></li></ul></div>
-        <div><h4>Help</h4><ul><li><a href="#">FAQ</a></li><li><a href="#">Shipping &amp; Delivery</a></li><li><a href="#">Returns</a></li><li><a href="#">Track Order</a></li><li><a href="https://take.app/amai" target="_blank" rel="noopener">WhatsApp Us</a></li></ul></div>
+        <div><h4>Help</h4><ul><li><a href="#">FAQ</a></li><li><a href="#">Shipping &amp; Delivery</a></li><li><a href="#">Returns</a></li><li><a href="#">Track Order</a></li><li><a href="https://wa.me/27733437014" target="_blank" rel="noopener">WhatsApp Us</a></li></ul></div>
         <div><h4>About</h4><ul><li><a href="#">Our Story</a></li><li><a href="#">Store Locations</a></li><li><a href="#">Wholesale</a></li><li><a href="#">Corporate Gifting</a></li><li><a href="#">Careers</a></li></ul></div>
         <div><h4>Account</h4><ul><li><a href="#">Sign In</a></li><li><a href="#">Rewards</a></li><li><a href="#">Subscriptions</a></li><li><a href="#">Wishlist</a></li></ul></div>
       </div>
       <div class="footer__bottom">
-        <span>© <span data-year></span> Amai, Gqeberha. All rights reserved. · <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Accessibility</a></span>
+        <span>© <span data-year></span> Amai, Sedgefield. All rights reserved. · <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Accessibility</a></span>
         <div class="payments"><span>VISA</span><span>MASTERCARD</span><span>PAYFAST</span><span>SNAPSCAN</span><span>YOCO</span><span>EFT</span></div>
       </div>
     </div>

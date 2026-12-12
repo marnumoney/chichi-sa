@@ -23,3 +23,11 @@ Static HTML/CSS/JS skeleton for an online candy store. No build step: open `inde
 
 The cart is saved in the browser's localStorage for demo purposes. Checkout isn't wired up yet; connect it to
 Shopify, Stripe or WooCommerce when you're ready.
+
+## Brand: Amai (甘い)
+- Tagline: "tantalizing taste buds". Category: Candy Store. Bio: "A small business based in Sedgefield. We have a full range of sweets."
+- Address: Volstruis Street, Sedgefield, 6573, South Africa. Hours: always open.
+- Phone/WhatsApp: +27 73 343 7014 (links use `https://wa.me/27733437014`). Email: mallowandmore@gmail.com
+- Facebook: facebook.com/AmaiPortElizabeth. Instagram: @amaiportelizabeth
+- Logo: `assets/logo.png` (transparent, for light backgrounds) and `assets/logo.jpg` (white background, used in the dark footer)
+- Colors: logo red `#ED1B24` (CSS `--brand-bright`); `--brand` `#D1131B` is a slightly darker red so text stays readable. Black `#161616`, white.
