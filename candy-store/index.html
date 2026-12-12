@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Candy Store — Home</title>
+  <meta name="description" content="Online candy store — gummies, chocolate, sour candy, gift boxes and build-your-own candy boxes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <!-- 1. HERO SLIDER -->
+    <section class="hero" aria-roledescription="carousel" aria-label="Featured">
+      <div class="hero__slides" data-hero>
+        <div class="hero__slide"><div class="container hero__inner">
+          <div><span class="eyebrow">New Collection</span><h1>Headline for your main promo</h1>
+            <p>Short supporting line about the collection, season or offer.</p>
+            <div class="hero__ctas"><a class="btn" href="collection.html">Shop Now</a><a class="btn btn--ghost" href="#build-box">Build a Box</a></div></div>
+          <div class="ph" data-label="Hero image 1"></div>
+        </div></div>
+        <div class="hero__slide"><div class="container hero__inner">
+          <div><span class="eyebrow">Gifting</span><h1>Second slide headline</h1>
+            <p>Use this slide for gifts, holidays or a seasonal drop.</p>
+            <div class="hero__ctas"><a class="btn" href="collection.html?c=gifts">Shop Gifts</a></div></div>
+          <div class="ph" data-label="Hero image 2"></div>
+        </div></div>
+        <div class="hero__slide"><div class="container hero__inner">
+          <div><span class="eyebrow">Limited Time</span><h1>Third slide — sale or bundle</h1>
+            <p>Promote a discount, bundle or bulk party candy.</p>
+            <div class="hero__ctas"><a class="btn" href="collection.html?c=sale">Shop the Sale</a></div></div>
+          <div class="ph" data-label="Hero image 3"></div>
+        </div></div>
+      </div>
+      <div class="hero__dots" data-hero-dots></div>
+    </section>
+
+    <!-- 2. TRUST / USP STRIP -->
+    <section class="usp" aria-label="Why shop with us">
+      <ul class="container usp__list">
+        <li class="usp__item"><span class="usp__icon">🚚</span>Free shipping over $50</li>
+        <li class="usp__item"><span class="usp__icon">🍬</span>100+ candies to mix &amp; match</li>
+        <li class="usp__item"><span class="usp__icon">🎁</span>Gift wrapping &amp; notes</li>
+        <li class="usp__item"><span class="usp__icon">⭐</span>Thousands of 5-star reviews</li>
+      </ul>
+    </section>
+
+    <!-- 3. SHOP BY CATEGORY -->
+    <section class="section">
+      <div class="container">
+        <div class="section__head"><div><h2>Shop by Category</h2><p>Find your favorite kind of sweet.</p></div>
+          <a class="btn btn--ghost" href="collection.html">Shop All</a></div>
+        <div class="cats" data-cats></div>
+      </div>
+    </section>
+
+    <!-- 4. BEST SELLERS RAIL -->
+    <section class="section section--soft">
+      <div class="container">
+        <div class="section__head"><div><span class="eyebrow">Fan Favorites</span><h2>Best Sellers</h2></div>
+          <a class="btn btn--ghost" href="collection.html?c=best">View All</a></div>
+        <div class="rail" data-products="best"></div>
+      </div>
+    </section>
+
+    <!-- 5. BUILD YOUR OWN BOX -->
+    <section class="section" id="build-box">
+      <div class="container split">
+        <div class="ph" data-label="Build-a-box image"></div>
+        <div>
+          <span class="eyebrow">Pick &amp; Mix</span>
+          <h2 style="font-size:clamp(1.8rem,3.5vw,2.8rem)">Build Your Own Candy Box</h2>
+          <p style="color:var(--muted)">Describe your build-a-box experience here.</p>
+          <ol class="steps">
+            <li><div><strong>Choose your box size</strong><br><span style="color:var(--muted)">Small, medium or large.</span></div></li>
+            <li><div><strong>Fill it with your favorites</strong><br><span style="color:var(--muted)">Mix any candies you like.</span></div></li>
+            <li><div><strong>Add a gift note</strong><br><span style="color:var(--muted)">We ship it straight to their door.</span></div></li>
+          </ol>
+          <a class="btn" href="#">Start Building</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. NEW ARRIVALS GRID -->
+    <section class="section">
+      <div class="container">
+        <div class="section__head"><div><span class="eyebrow">Just Dropped</span><h2>New Arrivals</h2></div>
+          <a class="btn btn--ghost" href="collection.html?c=new">View All</a></div>
+        <div class="grid grid--4" data-products="new"></div>
+      </div>
+    </section>
+
+    <!-- 7. SHOP BY OCCASION -->
+    <section class="section section--soft">
+      <div class="container">
+        <div class="section__head"><div><h2>Shop by Occasion</h2><p>Sweet gifts for every moment.</p></div></div>
+        <div class="tiles">
+          <a class="tile" href="collection.html?c=birthday"><div class="ph" data-label="Occasion image"></div><span class="tile__label">Birthday →</span></a>
+          <a class="tile" href="collection.html?c=thank-you"><div class="ph" data-label="Occasion image"></div><span class="tile__label">Thank You →</span></a>
+          <a class="tile" href="collection.html?c=holidays"><div class="ph" data-label="Occasion image"></div><span class="tile__label">Holidays →</span></a>
+          <a class="tile" href="collection.html?c=party"><div class="ph" data-label="Occasion image"></div><span class="tile__label">Party Favors →</span></a>
+          <a class="tile" href="collection.html?c=corporate"><div class="ph" data-label="Occasion image"></div><span class="tile__label">Corporate →</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. BRAND STORY -->
+    <section class="section">
+      <div class="container split">
+        <div>
+          <span class="eyebrow">Our Story</span>
+          <h2 style="font-size:clamp(1.8rem,3.5vw,2.8rem)">A few words about your brand</h2>
+          <p style="color:var(--muted)">Tell customers where your candy comes from, what makes it special, and why they should buy from you.</p>
+          <a class="btn btn--ghost" href="#">Learn More</a>
+        </div>
+        <div class="ph" data-label="Brand story image"></div>
+      </div>
+    </section>
+
+    <!-- 9. REVIEWS -->
+    <section class="section section--soft">
+      <div class="container">
+        <div class="section__head"><div><span class="eyebrow">Reviews</span><h2>What Our Customers Say</h2></div></div>
+        <div class="reviews">
+          <blockquote class="review"><span class="stars">★★★★★</span><p>Customer review text goes here.</p><cite>— Customer name</cite></blockquote>
+          <blockquote class="review"><span class="stars">★★★★★</span><p>Customer review text goes here.</p><cite>— Customer name</cite></blockquote>
+          <blockquote class="review"><span class="stars">★★★★★</span><p>Customer review text goes here.</p><cite>— Customer name</cite></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. SOCIAL / UGC -->
+    <section class="section">
+      <div class="container">
+        <div class="section__head"><div><h2>@yourhandle</h2><p>Tag us to be featured.</p></div><a class="btn btn--ghost" href="#">Follow Us</a></div>
+        <div class="ugc">
+          <div class="ph" data-label="Post"></div><div class="ph" data-label="Post"></div><div class="ph" data-label="Post"></div>
+          <div class="ph" data-label="Post"></div><div class="ph" data-label="Post"></div><div class="ph" data-label="Post"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. NEWSLETTER -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="newsletter">
+          <h2>Get 10% Off Your First Order</h2>
+          <p>Join the list for new flavors, drops and sweet deals.</p>
+          <form onsubmit="event.preventDefault(); this.innerHTML='<p><strong>Thanks! Check your inbox.</strong></p>'">
+            <label class="visually-hidden" for="nl-email">Email</label>
+            <input id="nl-email" type="email" placeholder="Enter your email" required>
+            <button class="btn btn--light" type="submit">Sign Up</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/products.js"></script>
+  <script src="assets/layout.js"></script>
+  <script>
+    // Categories
+    document.querySelector("[data-cats]").innerHTML = CATEGORIES.map((c) =>
+      `<a class="cat" href="collection.html?c=${encodeURIComponent(c.toLowerCase())}"><div class="ph" data-label="${c}"></div>${c}</a>`).join("");
+
+    // Product sections
+    document.querySelector('[data-products="best"]').innerHTML = CATALOG.map(productCard).join("");
+    document.querySelector('[data-products="new"]').innerHTML = CATALOG.slice(0, 8).map(productCard).join("");
+
+    // Hero slider
+    (function () {
+      const track = document.querySelector("[data-hero]");
+      const dots = document.querySelector("[data-hero-dots]");
+      const n = track.children.length; let i = 0, timer;
+      dots.innerHTML = Array.from({ length: n }, (_, k) => `<button aria-label="Slide ${k + 1}"></button>`).join("");
+      const go = (k) => { i = (k + n) % n; track.style.transform = `translateX(-${i * 100}%)`;
+        [...dots.children].forEach((d, j) => d.classList.toggle("is-active", j === i)); };
+      const auto = () => { clearInterval(timer); timer = setInterval(() => go(i + 1), 6000); };
+      dots.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { go([...dots.children].indexOf(b)); auto(); } });
+      go(0); auto();
+    })();
+  </script>
+</body>
+</html>

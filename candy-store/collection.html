@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Candy Store — Shop All</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="collection-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb" style="padding-top:0"><a href="index.html">Home</a> / <span data-title>Shop All</span></nav>
+        <h1 data-title>Shop All</h1>
+        <p>Collection description goes here — a sentence or two about this category.</p>
+        <div class="chips" data-chips></div>
+      </div>
+    </section>
+
+    <div class="container collection">
+      <!-- Filters sidebar (desktop); same markup shows in a drawer on mobile -->
+      <aside class="filters" aria-label="Filters" data-filters>
+        <details class="filter-group" open><summary>Candy Type</summary><div data-filter-type></div></details>
+        <details class="filter-group" open><summary>Price</summary>
+          <label><input type="checkbox" data-price="0-10"> Under $10</label>
+          <label><input type="checkbox" data-price="10-25"> $10 – $25</label>
+          <label><input type="checkbox" data-price="25-9999"> $25+</label>
+        </details>
+        <details class="filter-group"><summary>Flavor</summary>
+          <label><input type="checkbox"> Fruity</label><label><input type="checkbox"> Sour</label>
+          <label><input type="checkbox"> Chocolate</label><label><input type="checkbox"> Mint</label>
+        </details>
+        <details class="filter-group"><summary>Dietary</summary>
+          <label><input type="checkbox"> Sugar Free</label><label><input type="checkbox"> Vegan</label>
+          <label><input type="checkbox"> Gluten Free</label><label><input type="checkbox"> Kosher</label>
+        </details>
+        <details class="filter-group"><summary>Size</summary>
+          <label><input type="checkbox"> Single</label><label><input type="checkbox"> Share Bag</label>
+          <label><input type="checkbox"> Bulk</label>
+        </details>
+      </aside>
+
+      <div>
+        <div class="toolbar">
+          <button class="btn btn--ghost filter-toggle" data-open="filters">Filter</button>
+          <span style="color:var(--muted)"><strong data-count>0</strong> products</span>
+          <label>Sort by
+            <select data-sort>
+              <option value="featured">Featured</option>
+              <option value="best">Best Selling</option>
+              <option value="low">Price: Low to High</option>
+              <option value="high">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid" data-grid></div>
+        <nav class="pagination" aria-label="Pagination"><a href="#" class="is-active">1</a><a href="#">2</a><a href="#">3</a><a href="#" aria-label="Next">→</a></nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- Mobile filter drawer -->
+  <div class="drawer drawer--left" id="drawer-filters" aria-hidden="true">
+    <div class="drawer__overlay" data-close></div>
+    <div class="drawer__panel" role="dialog" aria-label="Filters">
+      <div class="drawer__head"><h3>Filters</h3><button class="icon-btn" data-close aria-label="Close">✕</button></div>
+      <div class="drawer__body" data-filters-mobile></div>
+      <div class="drawer__foot"><button class="btn btn--block" data-close>Show Results</button></div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/products.js"></script>
+  <script src="assets/layout.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const c = params.get("c");
+    if (c) document.querySelectorAll("[data-title]").forEach((el) =>
+      el.textContent = c.replace(/-/g, " ").replace(/\b\w/g, (m) => m.toUpperCase()));
+
+    document.querySelector("[data-chips]").innerHTML =
+      `<a class="chip${!c ? " is-active" : ""}" href="collection.html">All</a>` +
+      CATEGORIES.map((x) => `<a class="chip${c === x.toLowerCase() ? " is-active" : ""}" href="collection.html?c=${encodeURIComponent(x.toLowerCase())}">${x}</a>`).join("");
+
+    document.querySelector("[data-filter-type]").innerHTML =
+      CATEGORIES.map((x) => `<label><input type="checkbox" data-type="${x}"> ${x}</label>`).join("");
+
+    // Mobile drawer reuses the sidebar filters (clone keeps one source of truth for markup).
+    const mobile = document.querySelector("[data-filters-mobile]");
+    mobile.innerHTML = document.querySelector("[data-filters]").innerHTML;
+
+    function render() {
+      const scope = document.querySelector("#drawer-filters.is-open") ? mobile : document;
+      const types = [...document.querySelectorAll("[data-type]:checked")].map((i) => i.dataset.type);
+      const prices = [...document.querySelectorAll("[data-price]:checked")].map((i) => i.dataset.price.split("-").map(Number));
+      let list = CATALOG.filter((p) =>
+        (!types.length || types.includes(p.category)) &&
+        (!prices.length || prices.some(([a, b]) => p.price >= a && p.price < b)));
+      const s = document.querySelector("[data-sort]").value;
+      if (s === "low") list.sort((a, b) => a.price - b.price);
+      if (s === "high") list.sort((a, b) => b.price - a.price);
+      if (s === "rating") list.sort((a, b) => b.rating - a.rating);
+      if (s === "best") list.sort((a, b) => b.reviews - a.reviews);
+      document.querySelector("[data-grid]").innerHTML = list.length ? list.map(productCard).join("")
+        : `<p style="grid-column:1/-1;color:var(--muted)">No products match these filters.</p>`;
+      document.querySelector("[data-count]").textContent = list.length;
+    }
+    document.addEventListener("change", (e) => {
+      // keep desktop + mobile checkboxes in sync
+      const t = e.target;
+      if (t.matches("[data-type],[data-price]")) {
+        const sel = t.dataset.type ? `[data-type="${t.dataset.type}"]` : `[data-price="${t.dataset.price}"]`;
+        document.querySelectorAll(sel).forEach((i) => (i.checked = t.checked));
+      }
+      render();
+    });
+    render();
+  </script>
+</body>
+</html>

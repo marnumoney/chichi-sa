@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Candy Store — Product</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="collection.html" data-cat>Category</a> / <span data-name>Product</span></nav>
+
+    <section class="pdp">
+      <!-- Gallery -->
+      <div class="gallery">
+        <div class="gallery__thumbs" data-thumbs>
+          <div class="ph is-active" data-label="Img 1"></div><div class="ph" data-label="Img 2"></div>
+          <div class="ph" data-label="Img 3"></div><div class="ph" data-label="Img 4"></div>
+        </div>
+        <div class="ph" data-main-img data-label="Main product image"></div>
+      </div>
+
+      <!-- Buy box -->
+      <div>
+        <span class="eyebrow" data-cat>Category</span>
+        <h1 data-name>Product Name</h1>
+        <a href="#reviews" class="card__rating"><span class="stars" data-stars>★★★★★</span> <span data-reviews>0</span> reviews</a>
+        <div class="pdp__price" data-price>$0.00</div>
+        <p style="color:var(--muted)">Short product description — flavor, texture, what's in the bag.</p>
+
+        <span class="option-label">Size</span>
+        <div class="swatches" data-swatches>
+          <button class="swatch is-active">Single (4 oz)</button><button class="swatch">Share (8 oz)</button><button class="swatch">Bulk (2 lb)</button>
+        </div>
+
+        <div class="buy-row">
+          <div class="qty"><button data-step="-1" aria-label="Decrease">−</button><input value="1" inputmode="numeric" aria-label="Quantity" data-qty-input><button data-step="1" aria-label="Increase">+</button></div>
+          <button class="btn" data-add-main>Add to Bag</button>
+        </div>
+        <div class="subscribe">
+          <label><input type="radio" name="purchase" checked> One-time purchase</label>
+          <label><input type="radio" name="purchase"> Subscribe &amp; save 10% — delivered monthly</label>
+        </div>
+
+        <ul class="perks">
+          <li>🚚 Free shipping on orders over $50</li>
+          <li>🎁 Add a gift note at checkout</li>
+          <li>↩️ Freshness guaranteed</li>
+        </ul>
+
+        <div class="accordion">
+          <details open><summary>Description</summary><div>Longer product description goes here.</div></details>
+          <details><summary>Ingredients &amp; Allergens</summary><div>Ingredient list and allergen info.</div></details>
+          <details><summary>Nutrition Facts</summary><div>Nutrition panel or image.</div></details>
+          <details><summary>Shipping &amp; Returns</summary><div>Shipping times, heat-sensitive shipping policy, returns.</div></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Frequently bought together / related -->
+    <section class="section" style="padding-top:24px">
+      <div class="section__head"><h2>You May Also Like</h2></div>
+      <div class="rail" data-related></div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section" id="reviews" style="padding-top:0">
+      <div class="section__head"><div><h2>Customer Reviews</h2><p><span class="stars">★★★★★</span> Average rating · based on reviews</p></div>
+        <button class="btn btn--ghost">Write a Review</button></div>
+      <div class="reviews">
+        <blockquote class="review"><span class="stars">★★★★★</span><p>Review text goes here.</p><cite>— Customer name</cite></blockquote>
+        <blockquote class="review"><span class="stars">★★★★★</span><p>Review text goes here.</p><cite>— Customer name</cite></blockquote>
+        <blockquote class="review"><span class="stars">★★★★☆</span><p>Review text goes here.</p><cite>— Customer name</cite></blockquote>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile sticky add-to-bag -->
+  <div class="sticky-atc" data-sticky><div><strong data-name>Product</strong><div class="price" data-price></div></div><button class="btn" data-add-main>Add to Bag</button></div>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/products.js"></script>
+  <script src="assets/layout.js"></script>
+  <script>
+    const id = new URLSearchParams(location.search).get("id") || CATALOG[0].id;
+    const p = CATALOG.find((x) => x.id === id) || CATALOG[0];
+    document.title = "Candy Store — " + p.name;
+    document.querySelectorAll("[data-name]").forEach((el) => (el.textContent = p.name));
+    document.querySelectorAll("[data-cat]").forEach((el) => {
+      el.textContent = p.category;
+      if (el.tagName === "A") el.href = "collection.html?c=" + encodeURIComponent(p.category.toLowerCase());
+    });
+    document.querySelectorAll("[data-price]").forEach((el) =>
+      (el.innerHTML = money(p.price) + (p.compareAt ? `<s>${money(p.compareAt)}</s>` : "")));
+    document.querySelector("[data-reviews]").textContent = p.reviews;
+    document.querySelector("[data-stars]").textContent = "★".repeat(Math.round(p.rating)) + "☆".repeat(5 - Math.round(p.rating));
+    document.querySelector("[data-related]").innerHTML = CATALOG.filter((x) => x.id !== p.id).map(productCard).join("");
+
+    // Gallery thumbs
+    document.querySelector("[data-thumbs]").addEventListener("click", (e) => {
+      const t = e.target.closest(".ph"); if (!t) return;
+      document.querySelectorAll("[data-thumbs] .ph").forEach((x) => x.classList.toggle("is-active", x === t));
+      document.querySelector("[data-main-img]").dataset.label = "Main image — " + t.dataset.label;
+    });
+    // Size swatches
+    document.querySelector("[data-swatches]").addEventListener("click", (e) => {
+      const b = e.target.closest(".swatch"); if (!b) return;
+      document.querySelectorAll(".swatch").forEach((x) => x.classList.toggle("is-active", x === b));
+    });
+    // Quantity
+    const qty = document.querySelector("[data-qty-input]");
+    document.querySelectorAll("[data-step]").forEach((b) => b.addEventListener("click", () =>
+      (qty.value = Math.max(1, (parseInt(qty.value) || 1) + +b.dataset.step))));
+    document.querySelectorAll("[data-add-main]").forEach((b) => b.addEventListener("click", () =>
+      addToCart(p.id, Math.max(1, parseInt(qty.value) || 1))));
+    // Show sticky bar once the main button scrolls out of view (mobile)
+    new IntersectionObserver(([e]) => document.querySelector("[data-sticky]").classList.toggle("is-visible", !e.isIntersecting && e.boundingClientRect.top < 0))
+      .observe(document.querySelector(".buy-row"));
+  </script>
+</body>
+</html>
