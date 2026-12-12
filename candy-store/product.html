@@ -29,7 +29,6 @@
       <div>
         <span class="eyebrow" data-cat>Category</span>
         <h1 data-name>Product Name</h1>
-        <a href="#reviews" class="card__rating"><span class="stars" data-stars>★★★★★</span> <span data-reviews>0</span> reviews</a>
         <div class="pdp__price" data-price>R0.00</div>
         <p style="color:var(--muted)">Short product description — flavor, texture, what's in the bag.</p>
 
@@ -42,15 +41,11 @@
           <div class="qty"><button data-step="-1" aria-label="Decrease">−</button><input value="1" inputmode="numeric" aria-label="Quantity" data-qty-input><button data-step="1" aria-label="Increase">+</button></div>
           <button class="btn" data-add-main>Add to Bag</button>
         </div>
-        <div class="subscribe">
-          <label><input type="radio" name="purchase" checked> One-time purchase</label>
-          <label><input type="radio" name="purchase"> Subscribe &amp; save 10% — delivered monthly</label>
-        </div>
 
         <ul class="perks">
           <li>🚚 Free delivery in Sedgefield on orders over R500</li>
           <li>🎁 Add a gift note at checkout</li>
-          <li>↩️ Freshness guaranteed</li>
+          <li>💬 Order goes to Amai on WhatsApp</li>
         </ul>
 
         <div class="accordion">
@@ -67,17 +62,6 @@
       <div class="section__head"><h2>You May Also Like</h2></div>
       <div class="rail" data-related></div>
     </section>
-
-    <!-- Reviews -->
-    <section class="section" id="reviews" style="padding-top:0">
-      <div class="section__head"><div><h2>Customer Reviews</h2><p><span class="stars">★★★★★</span> Average rating · based on reviews</p></div>
-        <button class="btn btn--ghost">Write a Review</button></div>
-      <div class="reviews">
-        <blockquote class="review"><span class="stars">★★★★★</span><p>Review text goes here.</p><cite>— Customer name</cite></blockquote>
-        <blockquote class="review"><span class="stars">★★★★★</span><p>Review text goes here.</p><cite>— Customer name</cite></blockquote>
-        <blockquote class="review"><span class="stars">★★★★☆</span><p>Review text goes here.</p><cite>— Customer name</cite></blockquote>
-      </div>
-    </section>
   </main>
 
   <!-- Mobile sticky add-to-bag -->
@@ -85,6 +69,7 @@
 
   <div id="site-footer"></div>
 
+  <script src="assets/art.js"></script>
   <script src="assets/products.js"></script>
   <script src="assets/layout.js"></script>
   <script>
@@ -98,15 +83,15 @@
     });
     document.querySelectorAll("[data-price]").forEach((el) =>
       (el.innerHTML = money(p.price) + (p.compareAt ? `<s>${money(p.compareAt)}</s>` : "")));
-    document.querySelector("[data-reviews]").textContent = p.reviews;
-    document.querySelector("[data-stars]").textContent = "★".repeat(Math.round(p.rating)) + "☆".repeat(5 - Math.round(p.rating));
+    const main = document.querySelector("[data-main-img]");
+    main.className = "art-tile"; main.style.background = p.tint; main.innerHTML = candyArt(p.art, p.color);
+    document.querySelectorAll("[data-thumbs] .ph").forEach((t, i) => { t.style.background = p.tint; t.innerHTML = candyArt(i % 2 ? "wrapped" : p.art, p.color); t.removeAttribute("data-label"); });
     document.querySelector("[data-related]").innerHTML = CATALOG.filter((x) => x.id !== p.id).map(productCard).join("");
 
     // Gallery thumbs
     document.querySelector("[data-thumbs]").addEventListener("click", (e) => {
       const t = e.target.closest(".ph"); if (!t) return;
       document.querySelectorAll("[data-thumbs] .ph").forEach((x) => x.classList.toggle("is-active", x === t));
-      document.querySelector("[data-main-img]").dataset.label = "Main image — " + t.dataset.label;
     });
     // Size swatches
     document.querySelector("[data-swatches]").addEventListener("click", (e) => {

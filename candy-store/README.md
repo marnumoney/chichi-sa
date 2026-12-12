@@ -21,8 +21,8 @@ Static HTML/CSS/JS skeleton for an online candy store. No build step: open `inde
 | Images | Every grey `.ph` box is an image placeholder. Swap it for an `<img>` |
 | Free-shipping threshold | `FREE_SHIP_AT` in `assets/layout.js` |
 
-The cart is saved in the browser's localStorage for demo purposes. Checkout isn't wired up yet; connect it to
-Shopify, Stripe or WooCommerce when you're ready.
+The cart is saved in the browser's localStorage. "Send order on WhatsApp" opens a pre-filled WhatsApp message to Amai (number in `WHATSAPP`, `assets/products.js`). Card payments can be added later via
+PayFast or Yoco. Candy illustrations (`assets/art.js`) stand in until product photos are added.
 
 ## Brand: Amai (甘い)
 - Tagline: "tantalizing taste buds". Category: Candy Store. Bio: "A small business based in Sedgefield. We have a full range of sweets."

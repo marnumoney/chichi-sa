@@ -77,6 +77,7 @@
 
   <div id="site-footer"></div>
 
+  <script src="assets/art.js"></script>
   <script src="assets/products.js"></script>
   <script src="assets/layout.js"></script>
   <script>
@@ -87,10 +88,10 @@
 
     document.querySelector("[data-chips]").innerHTML =
       `<a class="chip${!c ? " is-active" : ""}" href="collection.html">All</a>` +
-      CATEGORIES.map((x) => `<a class="chip${c === x.toLowerCase() ? " is-active" : ""}" href="collection.html?c=${encodeURIComponent(x.toLowerCase())}">${x}</a>`).join("");
+      CATEGORIES.map(({ name: x }) => `<a class="chip${c === x.toLowerCase() ? " is-active" : ""}" href="collection.html?c=${encodeURIComponent(x.toLowerCase())}">${x}</a>`).join("");
 
     document.querySelector("[data-filter-type]").innerHTML =
-      CATEGORIES.map((x) => `<label><input type="checkbox" data-type="${x}"> ${x}</label>`).join("");
+      CATEGORIES.map(({ name: x }) => `<label><input type="checkbox" data-type="${x}"> ${x}</label>`).join("");
 
     // Mobile drawer reuses the sidebar filters (clone keeps one source of truth for markup).
     const mobile = document.querySelector("[data-filters-mobile]");

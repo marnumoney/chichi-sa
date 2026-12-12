@@ -3,158 +3,134 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Amai — Home</title>
-  <meta name="description" content="Amai — candy store in Sedgefield, South Africa. Tantalizing taste buds — gummies, chocolate, sour candy, gift boxes and build-your-own candy boxes.">
+  <title>Amai candy store</title>
+  <meta name="description" content="Amai: a candy store in Sedgefield, South Africa. Build your own Pick & Mix box, party packs and gift boxes. Order on WhatsApp.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
   <div id="site-header"></div>
 
   <main>
-    <!-- 1. HERO SLIDER -->
-    <section class="hero" aria-roledescription="carousel" aria-label="Featured">
-      <div class="hero__slides" data-hero>
-        <div class="hero__slide"><div class="container hero__inner">
-          <div><span class="eyebrow">New Collection</span><h1>Headline for your main promo</h1>
-            <p>Short supporting line about the collection, season or offer.</p>
-            <div class="hero__ctas"><a class="btn" href="collection.html">Shop Now</a><a class="btn btn--ghost" href="#build-box">Build a Box</a></div></div>
-          <div class="ph" data-label="Hero image 1"></div>
-        </div></div>
-        <div class="hero__slide"><div class="container hero__inner">
-          <div><span class="eyebrow">Gifting</span><h1>Second slide headline</h1>
-            <p>Use this slide for gifts, holidays or a seasonal drop.</p>
-            <div class="hero__ctas"><a class="btn" href="collection.html?c=gifts">Shop Gifts</a></div></div>
-          <div class="ph" data-label="Hero image 2"></div>
-        </div></div>
-        <div class="hero__slide"><div class="container hero__inner">
-          <div><span class="eyebrow">Limited Time</span><h1>Third slide — sale or bundle</h1>
-            <p>Promote a discount, bundle or bulk party candy.</p>
-            <div class="hero__ctas"><a class="btn" href="collection.html?c=sale">Shop the Sale</a></div></div>
-          <div class="ph" data-label="Hero image 3"></div>
-        </div></div>
+    <!-- HERO -->
+    <section class="hero2">
+      <div class="container hero2__inner">
+        <div class="hero2__copy">
+          <h1>Sweets that tantalize your taste buds</h1>
+          <p>A full range of sweets from a small Sedgefield shop. Fill your own Pick &amp; Mix box, grab a party pack, and order straight on WhatsApp.</p>
+          <div class="hero2__ctas">
+            <a class="btn btn--light" href="#build-box">Build your box</a>
+            <a class="btn btn--outline-light" href="collection.html">Shop all sweets</a>
+          </div>
+          <ul class="hero2__facts">
+            <li><strong>Always open</strong> for orders</li>
+            <li><strong>Free delivery</strong> in Sedgefield over R500</li>
+          </ul>
+        </div>
+        <div class="hero2__scene" aria-hidden="true" data-hero-scene></div>
       </div>
-      <div class="hero__dots" data-hero-dots></div>
+      <div class="stripe-edge"></div>
     </section>
 
-    <!-- 2. TRUST / USP STRIP -->
-    <section class="usp" aria-label="Why shop with us">
-      <ul class="container usp__list">
-        <li class="usp__item"><span class="usp__icon">🚚</span>Free delivery over R500</li>
-        <li class="usp__item"><span class="usp__icon">🍬</span>100+ candies to mix &amp; match</li>
-        <li class="usp__item"><span class="usp__icon">🎁</span>Gift wrapping &amp; notes</li>
-        <li class="usp__item"><span class="usp__icon">⭐</span>Thousands of 5-star reviews</li>
-      </ul>
-    </section>
-
-    <!-- 3. SHOP BY CATEGORY -->
+    <!-- CATEGORIES -->
     <section class="section">
       <div class="container">
-        <div class="section__head"><div><h2>Shop by Category</h2><p>Find your favorite kind of sweet.</p></div>
-          <a class="btn btn--ghost" href="collection.html">Shop All</a></div>
-        <div class="cats" data-cats></div>
+        <div class="section__head"><div><h2>Shop by craving</h2><p>From sour and chewy to chocolate and classic peppermints.</p></div>
+          <a class="btn btn--ghost" href="collection.html">Shop all</a></div>
+        <div class="cats2" data-cats></div>
       </div>
     </section>
 
-    <!-- 4. BEST SELLERS RAIL -->
-    <section class="section section--soft">
+    <!-- PICK & MIX BUILDER -->
+    <section class="section section--soft" id="build-box">
+      <div class="container builder">
+        <div class="builder__box">
+          <div class="box" data-box>
+            <div class="box__lid"><img src="assets/logo.png" alt=""></div>
+            <div class="box__grid" data-box-grid></div>
+          </div>
+          <div class="builder__meter"><span data-box-count>0 / 20</span> sweets<div class="meter"><span data-box-meter></span></div></div>
+        </div>
+        <div class="builder__panel">
+          <h2>Build your own Pick &amp; Mix box</h2>
+          <p class="muted">Pick a size, then tap sweets to drop them in. Watch your box fill up.</p>
+
+          <h3 class="step-title"><span>1</span> Choose a box</h3>
+          <div class="sizes" data-sizes role="radiogroup" aria-label="Box size"></div>
+
+          <h3 class="step-title"><span>2</span> Fill it up</h3>
+          <div class="sweets" data-sweets></div>
+          <div class="builder__tools">
+            <button class="link-btn" data-surprise>Surprise me</button>
+            <button class="link-btn" data-undo>Undo</button>
+            <button class="link-btn" data-clear>Empty box</button>
+          </div>
+
+          <div class="builder__total">
+            <div><span class="muted">Box total · <span data-box-count2>0 / 20</span> sweets</span><strong data-box-price>R110.00</strong></div>
+            <button class="btn" data-box-add disabled>Fill the box to add it</button>
+          </div>
+          <p class="muted small">Sample sweets shown. The real Pick &amp; Mix range will be added with the product list.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEST SELLERS -->
+    <section class="section">
       <div class="container">
-        <div class="section__head"><div><span class="eyebrow">Fan Favorites</span><h2>Best Sellers</h2></div>
-          <a class="btn btn--ghost" href="collection.html?c=best">View All</a></div>
+        <div class="section__head"><div><h2>Best sellers</h2><p>The sweets Sedgefield keeps coming back for.</p></div>
+          <a class="btn btn--ghost" href="collection.html?c=best">View all</a></div>
         <div class="rail" data-products="best"></div>
       </div>
     </section>
 
-    <!-- 5. BUILD YOUR OWN BOX -->
-    <section class="section" id="build-box">
-      <div class="container split">
-        <div class="ph" data-label="Build-a-box image"></div>
+    <!-- PARTIES & BULK -->
+    <section class="section section--dark" id="parties">
+      <div class="container">
+        <div class="section__head"><div><h2>Parties, gifts &amp; bulk</h2><p>Tell us the occasion and how many guests. We'll put it together.</p></div></div>
+        <div class="party" data-party></div>
+      </div>
+    </section>
+
+    <!-- HOW TO ORDER -->
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section__head"><div><h2>How ordering works</h2><p>No account and no card needed online.</p></div></div>
+        <ol class="how">
+          <li><div class="how__art" data-art="jar"></div><h3>Pick your sweets</h3><p>Add sweets, party packs or a Pick &amp; Mix box to your bag.</p></li>
+          <li><div class="how__art how__art--wa" data-wa-art></div><h3>Send it on WhatsApp</h3><p>Your bag opens as a ready-made WhatsApp message to Amai.</p></li>
+          <li><div class="how__art" data-art="gift"></div><h3>Collect or get delivery</h3><p>Collect on Volstruis Street, or free delivery in Sedgefield over R500.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- STORY -->
+    <section class="section section--soft" id="story">
+      <div class="container story">
+        <div class="story__kanji" aria-hidden="true">甘い</div>
         <div>
-          <span class="eyebrow">Pick &amp; Mix</span>
-          <h2 style="font-size:clamp(1.8rem,3.5vw,2.8rem)">Build Your Own Candy Box</h2>
-          <p style="color:var(--muted)">Describe your build-a-box experience here.</p>
-          <ol class="steps">
-            <li><div><strong>Choose your box size</strong><br><span style="color:var(--muted)">Small, medium or large.</span></div></li>
-            <li><div><strong>Fill it with your favorites</strong><br><span style="color:var(--muted)">Mix any candies you like.</span></div></li>
-            <li><div><strong>Add a gift note</strong><br><span style="color:var(--muted)">We ship it straight to their door.</span></div></li>
-          </ol>
-          <a class="btn" href="#">Start Building</a>
+          <h2>Amai means “sweet”</h2>
+          <p>甘い (amai) is Japanese for sweet. We're a small business based in Sedgefield with a full range of sweets, from old favourites to new finds.</p>
+          <p class="muted">Add a few lines here about how Amai started and who's behind it.</p>
         </div>
       </div>
     </section>
 
-    <!-- 6. NEW ARRIVALS GRID -->
-    <section class="section">
-      <div class="container">
-        <div class="section__head"><div><span class="eyebrow">Just Dropped</span><h2>New Arrivals</h2></div>
-          <a class="btn btn--ghost" href="collection.html?c=new">View All</a></div>
-        <div class="grid grid--4" data-products="new"></div>
-      </div>
-    </section>
-
-    <!-- 7. SHOP BY OCCASION -->
-    <section class="section section--soft">
-      <div class="container">
-        <div class="section__head"><div><h2>Shop by Occasion</h2><p>Sweet gifts for every moment.</p></div></div>
-        <div class="tiles">
-          <a class="tile" href="collection.html?c=birthday"><div class="ph" data-label="Occasion image"></div><span class="tile__label">Birthday →</span></a>
-          <a class="tile" href="collection.html?c=thank-you"><div class="ph" data-label="Occasion image"></div><span class="tile__label">Thank You →</span></a>
-          <a class="tile" href="collection.html?c=holidays"><div class="ph" data-label="Occasion image"></div><span class="tile__label">Holidays →</span></a>
-          <a class="tile" href="collection.html?c=party"><div class="ph" data-label="Occasion image"></div><span class="tile__label">Party Favors →</span></a>
-          <a class="tile" href="collection.html?c=corporate"><div class="ph" data-label="Occasion image"></div><span class="tile__label">Corporate →</span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. BRAND STORY -->
-    <section class="section">
-      <div class="container split">
-        <div>
-          <span class="eyebrow">Our Story</span>
-          <h2 style="font-size:clamp(1.8rem,3.5vw,2.8rem)">Tantalizing taste buds</h2>
-          <p style="color:var(--muted)">Amai (甘い) means “sweet” in Japanese. We're a small business based in Sedgefield with a full range of sweets. Add your story here — how Amai started and what makes it special.</p>
-          <a class="btn btn--ghost" href="#">Learn More</a>
-        </div>
-        <div class="ph" data-label="Brand story image"></div>
-      </div>
-    </section>
-
-    <!-- 9. REVIEWS -->
-    <section class="section section--soft">
-      <div class="container">
-        <div class="section__head"><div><span class="eyebrow">Reviews</span><h2>What Our Customers Say</h2></div></div>
-        <div class="reviews">
-          <blockquote class="review"><span class="stars">★★★★★</span><p>Customer review text goes here.</p><cite>— Customer name</cite></blockquote>
-          <blockquote class="review"><span class="stars">★★★★★</span><p>Customer review text goes here.</p><cite>— Customer name</cite></blockquote>
-          <blockquote class="review"><span class="stars">★★★★★</span><p>Customer review text goes here.</p><cite>— Customer name</cite></blockquote>
-        </div>
-      </div>
-    </section>
-
-    <!-- 10. SOCIAL / UGC -->
-    <section class="section">
-      <div class="container">
-        <div class="section__head"><div><h2>@amaiportelizabeth</h2><p>Tag us to be featured.</p></div><a class="btn btn--ghost" href="https://www.instagram.com/amaiportelizabeth/" target="_blank" rel="noopener">Follow Us</a></div>
-        <div class="ugc">
-          <div class="ph" data-label="Post"></div><div class="ph" data-label="Post"></div><div class="ph" data-label="Post"></div>
-          <div class="ph" data-label="Post"></div><div class="ph" data-label="Post"></div><div class="ph" data-label="Post"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 11. NEWSLETTER -->
+    <!-- CONTACT BAND -->
     <section class="section" style="padding-top:0">
       <div class="container">
-        <div class="newsletter">
-          <h2>Get 10% Off Your First Order</h2>
-          <p>Join the list for new flavors, drops and sweet deals.</p>
-          <form onsubmit="event.preventDefault(); this.innerHTML='<p><strong>Thanks! Check your inbox.</strong></p>'">
-            <label class="visually-hidden" for="nl-email">Email</label>
-            <input id="nl-email" type="email" placeholder="Enter your email" required>
-            <button class="btn btn--light" type="submit">Sign Up</button>
-          </form>
+        <div class="cta-band">
+          <div>
+            <h2>Craving something specific?</h2>
+            <p>Message us on WhatsApp: <strong>+27 73 343 7014</strong></p>
+          </div>
+          <div class="cta-band__btns">
+            <a class="btn btn--light" href="https://wa.me/27733437014" target="_blank" rel="noopener">Chat on WhatsApp</a>
+            <a class="btn btn--outline-light" href="https://www.facebook.com/AmaiPortElizabeth/" target="_blank" rel="noopener">Facebook</a>
+            <a class="btn btn--outline-light" href="https://www.instagram.com/amaiportelizabeth/" target="_blank" rel="noopener">Instagram</a>
+          </div>
         </div>
       </div>
     </section>
@@ -162,29 +138,91 @@
 
   <div id="site-footer"></div>
 
+  <script src="assets/art.js"></script>
   <script src="assets/products.js"></script>
   <script src="assets/layout.js"></script>
   <script>
+  {
+    const $ = (s) => document.querySelector(s);
+
+    // Hero scene
+    $("[data-hero-scene]").innerHTML = [
+      ["peppermint", "#ed1b24", "p1"], ["lollipop", "#e85d9a", "p2"], ["gummy", "#ffb300", "p3"],
+      ["jar", "#ed1b24", "p4"], ["wrapped", "#2bb39a", "p5"], ["sour", "#7a5cff", "p6"],
+    ].map(([k, c, cls]) => `<div class="piece ${cls}">${candyArt(k, c)}</div>`).join("");
+
     // Categories
-    document.querySelector("[data-cats]").innerHTML = CATEGORIES.map((c) =>
-      `<a class="cat" href="collection.html?c=${encodeURIComponent(c.toLowerCase())}"><div class="ph" data-label="${c}"></div>${c}</a>`).join("");
+    $("[data-cats]").innerHTML = CATEGORIES.map((c) =>
+      `<a class="cat2" href="collection.html?c=${encodeURIComponent(c.name.toLowerCase())}" style="background:${c.tint}">
+        <span class="cat2__art">${candyArt(c.art, c.color)}</span><span class="cat2__name">${c.name}</span></a>`).join("");
 
-    // Product sections
-    document.querySelector('[data-products="best"]').innerHTML = CATALOG.map(productCard).join("");
-    document.querySelector('[data-products="new"]').innerHTML = CATALOG.slice(0, 8).map(productCard).join("");
+    // Products
+    $('[data-products="best"]').innerHTML = CATALOG.map(productCard).join("");
 
-    // Hero slider
-    (function () {
-      const track = document.querySelector("[data-hero]");
-      const dots = document.querySelector("[data-hero-dots]");
-      const n = track.children.length; let i = 0, timer;
-      dots.innerHTML = Array.from({ length: n }, (_, k) => `<button aria-label="Slide ${k + 1}"></button>`).join("");
-      const go = (k) => { i = (k + n) % n; track.style.transform = `translateX(-${i * 100}%)`;
-        [...dots.children].forEach((d, j) => d.classList.toggle("is-active", j === i)); };
-      const auto = () => { clearInterval(timer); timer = setInterval(() => go(i + 1), 6000); };
-      dots.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { go([...dots.children].indexOf(b)); auto(); } });
-      go(0); auto();
-    })();
+    // Parties
+    const PARTY = [
+      ["Kiddies party packs", "Ready-filled bags for every guest.", "gift", "#ed1b24", "#ffe3e3"],
+      ["Sweet tables", "Jars and bowls of sweets for birthdays and weddings.", "jar", "#e85d9a", "#ffe6f1"],
+      ["Bulk sweets", "Your favourites by the kilogram.", "wrapped", "#ffb300", "#fff4d6"],
+      ["Corporate gifts", "Branded boxes for clients and staff.", "chocolate", "#ed1b24", "#f4e6df"],
+    ];
+    $("[data-party]").innerHTML = PARTY.map(([t, d, a, c, bg]) => {
+      const msg = encodeURIComponent(`Hi Amai! I'm interested in ${t.toLowerCase()}.`);
+      return `<a class="party__card" href="https://wa.me/${WHATSAPP}?text=${msg}" target="_blank" rel="noopener">
+        <span class="party__art" style="background:${bg}">${candyArt(a, c)}</span>
+        <span class="party__body"><strong>${t}</strong><span>${d}</span><em>Ask on WhatsApp →</em></span></a>`;
+    }).join("");
+
+    // How-to art
+    document.querySelectorAll("[data-art]").forEach((el) => (el.innerHTML = candyArt(el.dataset.art)));
+    $("[data-wa-art]").innerHTML = ICONS.wa;
+
+    // Pick & Mix builder
+    let size = BOX_SIZES[1], picks = [];
+    const grid = $("[data-box-grid]");
+    $("[data-sizes]").innerHTML = BOX_SIZES.map((b) =>
+      `<button class="size" role="radio" data-size="${b.id}"><strong>${b.label}</strong><span>${b.count} sweets</span><span>${money(b.price)}</span></button>`).join("");
+    $("[data-sweets]").innerHTML = PICK_MIX.map((s, i) =>
+      `<button class="sweet" data-sweet="${i}"><span class="sweet__art">${candyArt(s.art, s.color)}</span><span>${s.name}</span><b data-n="${i}"></b></button>`).join("");
+
+    function draw() {
+      document.querySelectorAll("[data-size]").forEach((b) => b.setAttribute("aria-checked", b.dataset.size === size.id));
+      grid.style.setProperty("--cols", size.count <= 10 ? 5 : size.count <= 20 ? 5 : 8);
+      grid.innerHTML = Array.from({ length: size.count }, (_, i) => {
+        const p = picks[i] != null ? PICK_MIX[picks[i]] : null;
+        return `<div class="slot${p ? " is-full" : ""}">${p ? candyArt(p.art, p.color) : ""}</div>`;
+      }).join("");
+      PICK_MIX.forEach((_, i) => { const n = picks.filter((x) => x === i).length; $(`[data-n="${i}"]`).textContent = n ? n : ""; });
+      document.querySelectorAll("[data-box-count],[data-box-count2]").forEach((el) => (el.textContent = `${picks.length} / ${size.count}`));
+      $("[data-box-meter]").style.width = (picks.length / size.count) * 100 + "%";
+      $("[data-box-price]").textContent = money(size.price);
+      const full = picks.length === size.count, add = $("[data-box-add]");
+      add.disabled = !full;
+      add.textContent = full ? "Add box to bag" : `Add ${size.count - picks.length} more sweets`;
+    }
+    document.addEventListener("click", (e) => {
+      const sz = e.target.closest("[data-size]");
+      if (sz) { size = BOX_SIZES.find((b) => b.id === sz.dataset.size); picks = picks.slice(0, size.count); draw(); }
+      const sw = e.target.closest("[data-sweet]");
+      if (sw && picks.length < size.count) {
+        picks.push(+sw.dataset.sweet); draw();
+        const last = grid.children[picks.length - 1]; last && last.classList.add("is-new");
+      }
+      if (e.target.closest("[data-surprise]")) {
+        while (picks.length < size.count) picks.push(Math.floor(Math.random() * PICK_MIX.length));
+        draw();
+      }
+      if (e.target.closest("[data-undo]")) { picks.pop(); draw(); }
+      if (e.target.closest("[data-clear]")) { picks = []; draw(); }
+      if (e.target.closest("[data-box-add]") && picks.length === size.count) {
+        const counts = PICK_MIX.map((s, i) => [s.name, picks.filter((x) => x === i).length]).filter(([, n]) => n);
+        const detail = counts.map(([n, c]) => `${c} ${n}`).join(", ");
+        addToCart("box-" + Date.now(), 1, { name: `${size.label} Pick & Mix box`, category: `${size.count} sweets`, detail, price: size.price, art: "jar", color: "#ed1b24", tint: "#ffe3e3" });
+        picks = []; draw();
+      }
+    });
+    draw();
+  }
   </script>
 </body>
 </html>

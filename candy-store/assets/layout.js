@@ -9,6 +9,7 @@
     user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
     heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>',
     bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7h14l-1 14H6L5 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>',
+    wa: '<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>',
     menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>',
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   };
@@ -20,7 +21,7 @@
         "By Type": ["Gummies", "Sour Candy", "Chocolate", "Hard Candy", "Lollipops", "Licorice"],
         "By Flavor": ["Fruity", "Sour", "Sweet & Salty", "Mint", "Caramel"],
         "Dietary": ["Sugar Free", "Vegan", "Gluten Free", "Kosher"],
-        promo: "Shop the newest arrivals" } },
+        promo: "Build your own Pick & Mix box" } },
     { label: "Best Sellers", href: "collection.html?c=best" },
     { label: "New", href: "collection.html?c=new" },
     { label: "Build Your Box", href: "index.html#build-box" },
@@ -39,7 +40,7 @@
     const cols = Object.entries(m).filter(([k]) => k !== "promo").map(([title, links]) => `
       <div><h4>${title}</h4><ul>${links.map((l) => `<li><a href="${slug(l)}">${l}</a></li>`).join("")}</ul></div>`).join("");
     return `<div class="mega"><div class="container mega__grid">${cols}
-      <a class="mega__promo" href="collection.html"><div class="ph" data-label="Promo image"></div><strong>${m.promo} →</strong></a>
+      <a class="mega__promo" href="index.html#build-box"><div class="art-tile" style="background:#ffe3e3">${candyArt("jar")}</div><strong>${m.promo} →</strong></a>
     </div></div>`;
   }
 
@@ -48,7 +49,7 @@
     <div class="announce__track">
       <span>Free delivery in Sedgefield on orders over R${FREE_SHIP_AT}</span>
       <span>Order on WhatsApp: 073 343 7014</span>
-      <span>Get 10% off your first order — join the list</span>
+      <span>Collect in Sedgefield or get it delivered</span>
     </div>
   </div>
   <header class="header">
@@ -101,8 +102,8 @@
       </div>
       <div class="drawer__foot">
         <div class="cart-subtotal"><span>Subtotal</span><span data-cart-subtotal>R0.00</span></div>
-        <p style="font-size:.8rem;color:var(--muted);margin:0 0 12px">Taxes and shipping calculated at checkout.</p>
-        <a class="btn btn--block" href="#">Checkout</a>
+        <p style="font-size:.8rem;color:var(--muted);margin:0 0 12px">Your order opens in WhatsApp. We confirm collection or delivery and payment there.</p>
+        <a class="btn btn--block btn--wa" data-checkout href="https://wa.me/27733437014" target="_blank" rel="noopener">${icon.wa} Send order on WhatsApp</a>
       </div>
     </div>
   </div>`;
@@ -123,9 +124,9 @@
           <div class="social"><a href="https://www.facebook.com/AmaiPortElizabeth/" aria-label="Facebook" target="_blank" rel="noopener">FB</a><a href="https://www.instagram.com/amaiportelizabeth/" aria-label="Instagram" target="_blank" rel="noopener">IG</a><a href="https://wa.me/27733437014" aria-label="WhatsApp" target="_blank" rel="noopener">WA</a></div>
         </div>
         <div><h4>Shop</h4><ul><li><a href="collection.html">Shop All</a></li><li><a href="collection.html?c=best">Best Sellers</a></li><li><a href="collection.html?c=new">New Arrivals</a></li><li><a href="index.html#build-box">Build Your Box</a></li><li><a href="collection.html?c=gifts">Gifts</a></li><li><a href="#">Gift Cards</a></li></ul></div>
-        <div><h4>Help</h4><ul><li><a href="#">FAQ</a></li><li><a href="#">Shipping &amp; Delivery</a></li><li><a href="#">Returns</a></li><li><a href="#">Track Order</a></li><li><a href="https://wa.me/27733437014" target="_blank" rel="noopener">WhatsApp Us</a></li></ul></div>
-        <div><h4>About</h4><ul><li><a href="#">Our Story</a></li><li><a href="#">Store Locations</a></li><li><a href="#">Wholesale</a></li><li><a href="#">Corporate Gifting</a></li><li><a href="#">Careers</a></li></ul></div>
-        <div><h4>Account</h4><ul><li><a href="#">Sign In</a></li><li><a href="#">Rewards</a></li><li><a href="#">Subscriptions</a></li><li><a href="#">Wishlist</a></li></ul></div>
+        <div><h4>Help</h4><ul><li><a href="#">FAQ</a></li><li><a href="#">Shipping &amp; Delivery</a></li><li><a href="index.html#how">How to Order</a></li><li><a href="https://wa.me/27733437014" target="_blank" rel="noopener">WhatsApp Us</a></li></ul></div>
+        <div><h4>About</h4><ul><li><a href="index.html#story">Our Story</a></li><li><a href="index.html#parties">Parties &amp; Bulk</a></li><li><a href="index.html#parties">Corporate Gifting</a></li></ul></div>
+        <div><h4>Follow</h4><ul><li><a href="https://www.facebook.com/AmaiPortElizabeth/" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.instagram.com/amaiportelizabeth/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://wa.me/27733437014" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
       </div>
       <div class="footer__bottom">
         <span>© <span data-year></span> Amai, Sedgefield. All rights reserved. · <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Accessibility</a></span>
@@ -158,33 +159,37 @@
   const KEY = "candy-cart";
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
   const write = (c) => { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch {} render(); };
-  const find = (id) => (window.CATALOG || []).find((p) => p.id === id);
+  const find = (id, line) => (window.CATALOG || []).find((p) => p.id === id) || (line && line.custom);
 
   function render() {
     const cart = read();
     const count = cart.reduce((s, l) => s + l.qty, 0);
-    const subtotal = cart.reduce((s, l) => s + (find(l.id)?.price || 0) * l.qty, 0);
+    const subtotal = cart.reduce((s, l) => s + (find(l.id, l)?.price || 0) * l.qty, 0);
     document.querySelectorAll("[data-cart-count]").forEach((el) => (el.textContent = count));
     document.querySelector("[data-cart-subtotal]").textContent = money(subtotal);
     const left = Math.max(0, FREE_SHIP_AT - subtotal);
     document.querySelector("[data-free-ship-msg]").innerHTML = left > 0
-      ? `You're <strong>${money(left)}</strong> away from free shipping!` : "<strong>You've unlocked free shipping!</strong>";
+      ? `You're <strong>${money(left)}</strong> away from free delivery in Sedgefield!` : "<strong>You've unlocked free delivery!</strong>";
     document.querySelector("[data-free-ship-bar]").style.width = Math.min(100, (subtotal / FREE_SHIP_AT) * 100) + "%";
     const lines = document.querySelector("[data-cart-lines]");
     lines.innerHTML = cart.length ? cart.map((l) => {
-      const p = find(l.id); if (!p) return "";
+      const p = find(l.id, l); if (!p) return "";
       return `<div class="cart-line">
-        <div class="ph" data-label="Image"></div>
+        <div class="art-tile art-tile--sm" style="background:${p.tint || "#ffe3e3"}">${candyArt(p.art, p.color)}</div>
         <div><div class="cart-line__name">${p.name}</div><div style="font-size:.85rem;color:var(--muted)">${p.category}</div>
           <div class="qty" style="margin-top:8px"><button data-qty="${p.id}" data-d="-1" aria-label="Decrease">−</button><span>${l.qty}</span><button data-qty="${p.id}" data-d="1" aria-label="Increase">+</button></div></div>
         <div style="text-align:right"><div class="price">${money(p.price * l.qty)}</div><button class="link-btn" data-remove="${p.id}">Remove</button></div>
       </div>`;
     }).join("") : `<div class="cart-empty"><p>Your bag is empty.</p><a class="btn" href="collection.html">Start shopping</a></div>`;
+    const msg = ["Hi Amai! I'd like to order:"].concat(cart.map((l) => {
+      const p = find(l.id, l); return p ? `- ${l.qty} x ${p.name}${p.detail ? " (" + p.detail + ")" : ""} = ${money(p.price * l.qty)}` : "";
+    }).filter(Boolean), [`Total: ${money(subtotal)}`]).join("\n");
+    document.querySelector("[data-checkout]").href = "https://wa.me/" + (window.WHATSAPP || "27733437014") + "?text=" + encodeURIComponent(msg);
   }
 
-  window.addToCart = function (id, qty = 1) {
+  window.addToCart = function (id, qty = 1, custom) {
     const cart = read(); const line = cart.find((l) => l.id === id);
-    line ? (line.qty += qty) : cart.push({ id, qty });
+    line ? (line.qty += qty) : cart.push(custom ? { id, qty, custom } : { id, qty });
     write(cart); openDrawer("cart");
   };
   document.addEventListener("click", (e) => {
@@ -196,18 +201,16 @@
 
   /* ---------- Product card template (used by all pages) ---------- */
   window.productCard = function (p) {
-    const stars = "★".repeat(Math.round(p.rating)) + "☆".repeat(5 - Math.round(p.rating));
     const badgeCls = p.badge === "New" ? " card__badge--new" : "";
     return `<article class="card">
       <div class="card__media">
-        <a href="product.html?id=${p.id}"><div class="ph" data-label="Product image"></div></a>
+        <a href="product.html?id=${p.id}" class="art-tile" style="background:${p.tint}" aria-label="${p.name}">${candyArt(p.art, p.color)}</a>
         ${p.badge ? `<span class="card__badge${badgeCls}">${p.badge}</span>` : ""}
         <button class="icon-btn card__wish" aria-label="Add to wishlist">${icon.heart}</button>
         <button class="btn card__quick" data-add="${p.id}">Add to Bag</button>
       </div>
       <div class="card__meta">${p.category}</div>
       <a href="product.html?id=${p.id}" class="card__title">${p.name}</a>
-      <div class="card__rating"><span class="stars">${stars}</span> (${p.reviews})</div>
       <div class="price">${money(p.price)}${p.compareAt ? `<s>${money(p.compareAt)}</s>` : ""}</div>
     </article>`;
   };
